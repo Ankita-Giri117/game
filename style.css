@@ -1,0 +1,151 @@
+*{
+    margin:0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+.gameContainer {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* DAY NIGHT */
+.day {
+    background-color: #87CEEB;
+}
+
+.night {
+    background-color: #0b0b2a;
+}
+
+.night .dino {
+    filter: invert(1);
+}
+
+.dino {
+    background-image: url(dino.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 180px;
+    width: 200px;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+}
+
+.obstacle {
+    background-image: url(obstacle.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 140px;
+    width: 130px;
+    position: absolute;
+    bottom: 0;
+    left: 50vw;
+}
+
+.animateDino {
+    animation: dino 0.8s ease-out;
+}
+
+.animateObstacle {
+    animation: Obstacle 5s linear infinite;
+}
+
+.gameOver {
+    position: relative;
+    top:100px;
+    text-align: center;
+    font-size: 80px;
+    color: rgb(235, 29, 50);
+    visibility: hidden;
+}
+
+#scoreCount {
+    position: relative;
+    top: 30px;
+    left: 50px;
+    padding: 10px;
+    font-size: 30px;
+    width: 350px;
+    font-weight: bold;
+    border: 2px solid white;
+    border-radius: 5px;
+    color: white;
+}
+
+#welcome {
+    position: relative;
+   left: 400px;
+   padding-top: 10px;
+    font-size: 40px;
+}
+
+/* Restart Button */
+#restartBtn {
+    position: absolute;
+    top: 250px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    font-size: 20px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: none;
+    z-index: 10;
+}
+
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(21, 18, 18, 0.9) !important;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999;
+}
+
+#startScreen h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+#startBtn {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    background: limegreen;
+    color: white;
+    cursor: pointer;
+}
+#startBtn:hover {
+    background: green;
+}
+/* Animations */
+
+@keyframes dino {
+    0% { bottom: 0; }
+    50% { bottom: 320px; }
+    100% { bottom: 0; }
+}
+
+@keyframes Obstacle {
+    0% { left: 100vw; }
+    100% { left: -10vw; }
+}
